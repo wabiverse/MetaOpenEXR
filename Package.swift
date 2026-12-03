@@ -18,9 +18,9 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/wabiverse/MetaImath.git", from: "1.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaDEFLATE.git", from: "1.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaMicrosoftSTL.git", from: "1.0.0"),
+    .package(url: "https://github.com/wabiverse/MetaImath.git", from: "1.0.1"),
+    .package(url: "https://github.com/wabiverse/MetaDEFLATE.git", from: "1.0.1"),
+    .package(url: "https://github.com/wabiverse/MetaMicrosoftSTL.git", from: "1.0.1"),
   ],
   targets: [
     .target(
@@ -38,6 +38,13 @@ let package = Package(
         .define("_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH", .when(platforms: [.windows])),
         .define("_ALLOW_KEYWORD_MACROS", to: "1", .when(platforms: [.windows])),
         .define("static_assert(_conditional, ...)", to: "", .when(platforms: [.windows])),
+        // windows exports only what these mark
+        .define("OPENEXR_DLL", .when(platforms: [.windows])),
+        .define("OPENEXR_EXPORTS", .when(platforms: [.windows])),
+        .define("OPENEXRCORE_EXPORTS", .when(platforms: [.windows])),
+        .define("OPENEXRUTIL_EXPORTS", .when(platforms: [.windows])),
+        .define("ILMTHREAD_EXPORTS", .when(platforms: [.windows])),
+        .define("IEX_EXPORTS", .when(platforms: [.windows])),
       ],
       linkerSettings: [
         .linkedLibrary("deflate", .when(platforms: [.linux, .openbsd])),
